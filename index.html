@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para ti 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: Arial;
+}
+
+button {
+    padding: 20px 40px;
+    font-size: 20px;
+    border: none;
+    border-radius: 20px;
+    background-color: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.corazon {
+    position: absolute;
+    font-size: 20px;
+    animation: flotar 2s linear forwards;
+}
+
+@keyframes flotar {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-500px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<button onclick="iniciar()">Para mi corazón de melón 🍈❤️</button>
+
+<audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function iniciar() {
+    let audio = document.getElementById("musica");
+    audio.play();
+
+    // Guardamos que la música ya inició
+    localStorage.setItem("musicaActiva", "true");
+
+    // Corazones
+    for (let i = 0; i < 50; i++) {
+        let corazon = document.createElement("div");
+        corazon.classList.add("corazon");
+        corazon.innerHTML = "❤️";
+
+        corazon.style.left = Math.random() * window.innerWidth + "px";
+        corazon.style.top = window.innerHeight + "px";
+
+        document.body.appendChild(corazon);
+
+        setTimeout(() => corazon.remove(), 2000);
+    }
+
+    setTimeout(() => {
+        window.location.href = "carta.html";
+    }, 2000);
+}
+</script>
+
+</body>
+</html>

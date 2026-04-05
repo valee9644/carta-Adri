@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta 💕</title>
+
+<style>
+body {
+    background: linear-gradient(to right, #ffdde1, #ee9ca7);
+    font-family: Arial;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.carta {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 400px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+h1 { color: #ff4d6d; }
+
+p {
+    color: #333;
+    line-height: 1.6;
+}
+
+.osito {
+    font-size: 60px;
+    margin-top: 20px;
+    animation: brincar 1s infinite alternate;
+}
+
+@keyframes brincar {
+    from { transform: translateY(0); }
+    to { transform: translateY(-10px); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div class="carta">
+    <h1>Para ti 💖</h1>
+
+    <p>
+        Hola mi amor 💕<br><br>
+        Solo quería decirte lo mucho que te amo, aunque a veces ni sé cómo explicarlo bien. Eres una persona súper especial para mí, de verdad no tienes idea de lo feliz que me haces. Me encanta cómo eres, cómo me haces reír, cómo haces que todo se sienta mejor cuando estás conmigo. Contigo todo es más bonito, más fácil, más… tú sabes, más feliz. De verdad me haces sentir cosas muy lindas, y cada momento contigo lo guardo como algo súper importante. Y cuando no estás, te extraño muchísimo, porque ya eres parte de mi día, de mi vida, de todo.
+ <br><br>
+Gracias por ser como eres, por siempre ser ese niño tan lindo, por hacerme tan feliz sin siquiera intentarlo. Te amo muchísimo, más de lo que te imaginas 💗
+    </p>
+
+    <p><b>Con amor,</b><br>yo 💖</p>
+
+    <div class="osito">🧸</div>
+</div>
+
+<script>
+// Si ya se activó la música, la reproducimos aquí también
+if (localStorage.getItem("musicaActiva") === "true") {
+    document.getElementById("musica").play();
+}
+</script>
+
+</body>
+</html>
